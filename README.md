@@ -34,9 +34,9 @@ On macOS or Linux, use `./gradlew assembleDebug`. The APK is written to `app/bui
 
 ## Documentation and contributions
 
-The first commit of the `0.1.0-dev` baseline has been published from the local `main` branch to `origin` on GitHub. The repository is **private**; public visibility is planned but pending.
+The `0.1.0-dev` technical baseline is available on `main` in the public GitHub repository. Publishing the source does not make the app a stable release.
 
-Start with the [project overview](docs/PROJECT_OVERVIEW.md), [requirements](docs/REQUIREMENTS.md) and [roadmap](docs/ROADMAP.md). The [traceability matrix](docs/REQUIREMENTS_TRACEABILITY.md) records 18 consolidated groups; the complete original specification still needs to be recovered and checked. For technical details, see the [architecture](docs/ARCHITECTURE.md), [database design](docs/DATABASE.md) and [decision records](docs/adr/).
+Start with the [project overview](docs/PROJECT_OVERVIEW.md), [current requirements](docs/REQUIREMENTS.md) and [roadmap](docs/ROADMAP.md). The [sanitized historical specification](docs/REQUIREMENTS_ORIGINAL.md) preserves 192 original statements. The [traceability matrix](docs/REQUIREMENTS_TRACEABILITY.md) links each to its current treatment and acceptance criterion; the [requirements change log](docs/REQUIREMENTS_CHANGELOG.md) explains later decisions. Extensions are tracked separately. For technical details, see the [architecture](docs/ARCHITECTURE.md), [database design](docs/DATABASE.md) and [decision records](docs/adr/).
 
 Before proposing changes, read the [contribution guide](CONTRIBUTING.md) and the [project instructions](AGENTS.md).
 

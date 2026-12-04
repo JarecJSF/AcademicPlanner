@@ -18,6 +18,8 @@ AcademicPlanner es un planificador offline-first para Android 10+ bajo GPL-3.0-o
 Sin publicidad, telemetría, registro obligatorio ni permiso INTERNET inicial. Usar almacenamiento privado, solicitar permisos en contexto y excluir los datos del respaldo automático en la nube y de la transferencia mediante las reglas de Android. No prometer bloqueo universal en todos los fabricantes. El [respaldo manual previsto](docs/BACKUP_FORMAT.md) requiere intervención del usuario.
 
 ## Validación y documentación
+Aplicar la jerarquía de [REQUIREMENTS.md](docs/REQUIREMENTS.md): decisiones explícitas del propietario, especificación vigente, diseño técnico y ADR, implementación y pruebas. Mantener la transcripción histórica inalterada por decisiones posteriores; registrar cambios semánticos y actualizar su fila de trazabilidad. No publicar el archivo privado de origen ni copiar sus prototipos. La exclusión en `.git/info/exclude` solo protege el clon local.
+
 En Windows, ejecutar Gradle con `.\gradlew.bat` y el JDK indicado por `JAVA_HOME`; no modificar el Java de SPSS. No suprimir errores ni advertencias para conseguir una compilación exitosa.
 
 Distinguir funcionalidades planificadas, implementadas y verificadas. No inventar requisitos originales ni declarar cobertura funcional sin pruebas. Consultar la documentación y los ADR antes de implementar; no modificar decisiones arquitectónicas sin autorización.

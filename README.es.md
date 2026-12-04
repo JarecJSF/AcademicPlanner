@@ -34,9 +34,9 @@ En macOS o Linux, usar `./gradlew assembleDebug`. El APK se genera en `app/build
 
 ## Documentación y contribuciones
 
-El primer commit de la línea base `0.1.0-dev` se publicó desde la rama local `main` en `origin` en GitHub. El repositorio es **privado**; el cambio a visibilidad pública está previsto y sigue pendiente.
+La línea base técnica `0.1.0-dev` está disponible en `main` en el repositorio público de GitHub. La publicación del código no convierte la aplicación en una versión estable.
 
-Consultar la [visión del proyecto](docs/PROJECT_OVERVIEW.md), los [requisitos](docs/REQUIREMENTS.md) y la [hoja de ruta](docs/ROADMAP.md). La [matriz de trazabilidad](docs/REQUIREMENTS_TRACEABILITY.md) registra 18 grupos consolidados; sigue pendiente recuperar y cotejar la especificación original completa. Para los detalles técnicos, consultar la [arquitectura](docs/ARCHITECTURE.md), el [diseño de datos](docs/DATABASE.md) y los [registros de decisiones](docs/adr/).
+Consultar la [visión del proyecto](docs/PROJECT_OVERVIEW.md), los [requisitos vigentes](docs/REQUIREMENTS.md) y la [hoja de ruta](docs/ROADMAP.md). La [especificación histórica saneada](docs/REQUIREMENTS_ORIGINAL.md) conserva 192 enunciados originales. La [matriz de trazabilidad](docs/REQUIREMENTS_TRACEABILITY.md) enlaza cada uno con su tratamiento actual y criterio de aceptación; el [registro de cambios de requisitos](docs/REQUIREMENTS_CHANGELOG.md) explica las decisiones posteriores. Las extensiones se registran por separado. Para los detalles técnicos, consultar la [arquitectura](docs/ARCHITECTURE.md), el [diseño de datos](docs/DATABASE.md) y los [registros de decisiones](docs/adr/).
 
 Antes de proponer cambios, leer la [guía de contribución](CONTRIBUTING.md) y las [instrucciones del proyecto](AGENTS.md).
 

@@ -7,3 +7,5 @@
 - Evento: tarea, examen o recordatorio.
 - ADR: registro de decisión arquitectónica.
 - MVP: producto mínimo funcional.
+- Hora efectiva: hora opcional de la incidencia; no es el instante en que se creó el registro.
+- Grupo consolidado (`RF01`–`RF18`): índice editorial. Un ID histórico como `RF-001` identifica una sola fila de la SRS; un ID `EXT-…` identifica una ampliación independiente.
