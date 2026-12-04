@@ -1,0 +1,43 @@
+# Android Studio, Gradle y compilación nativa
+.gradle/
+.kotlin/
+.idea/
+**/build/
+local.properties
+*.iml
+/captures/
+.externalNativeBuild/
+.cxx/
+*.apk
+*.aab
+
+# Firma y configuración privada
+*.jks
+*.keystore
+key.properties
+keystore.properties
+signing.local.properties
+secrets.properties
+*.p12
+*.pfx
+*.private-key.pem
+.env
+.env.*
+
+# Ajustes personales de agentes: mantener versionables las instrucciones compartidas
+/.claude/settings.local.json
+/CLAUDE.local.md
+/.opencode/*.local.json
+/.opencode/*.local.jsonc
+/.codex/auth.json
+
+# Temporales y cachés
+*.log
+*.tmp
+*.swp
+*~
+__pycache__/
+*.pyc
+.pytest_cache/
+Thumbs.db
+.DS_Store
