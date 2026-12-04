@@ -1,6 +1,6 @@
 # Hoja de ruta
 
-Estado actual: `0.1.0-dev` es la plantilla en desarrollo y la línea base técnica del repositorio local en `main`. No hay remoto configurado; la publicación en GitHub sigue pendiente. Los siguientes hitos son objetivos, no entregas verificadas.
+Estado actual: `0.1.0-dev` es la plantilla en desarrollo. El primer commit de la rama local `main` ya se publicó en `origin` en GitHub. El repositorio sigue siendo privado; su apertura al público está pendiente. Los siguientes hitos son objetivos, no entregas verificadas.
 
 - 0.1.0: Fundamentos y navegación
 - 0.2.0: Semestres, materias y profesores

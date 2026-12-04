@@ -1,14 +1,45 @@
 # AcademicPlanner
 
-Planificador académico nativo para Android 10 o superior. Su prioridad es encontrar la siguiente clase efectiva y sugerir la fecha de entrega de una tarea. Admite anotaciones de texto en su diseño; no contempla calificaciones, promedios ni puntuaciones.
+English · [Español](README.es.md)
 
-| Estado | Alcance |
-|---|---|
-| Diseño aprobado | Funcionamiento offline-first, sin cuenta, publicidad ni telemetría. Interfaz prevista en español e inglés. Licencia [GPL-3.0-only](LICENSE). |
-| Implementado | Plantilla Kotlin con una actividad Compose, saludo de ejemplo y tema Material 3. No hay funciones académicas operativas. |
-| Configurado | Un módulo `:app`, `applicationId` y `namespace` `app.jarecjsf.planner`, versión `0.1.0-dev` (código 1). Sin permiso INTERNET en el manifiesto fuente; respaldo automático deshabilitado. |
-| Verificado por inspección | Existen el wrapper, el catálogo de versiones, las pruebas de plantilla y el [SQL candidato](schema/schema_v1.sql) de 18 tablas. No es una exportación de Room. |
-| Repositorio | Git local inicializado en `main`. Primer commit en preparación para la línea base técnica `0.1.0-dev`. Sin remoto configurado; publicación en GitHub pendiente de autorización. |
-| Pendiente | Contrastar los requisitos originales, implementar los módulos de producto y llegar al MVP `0.4.0`. |
+AcademicPlanner is a native Android project for students who plan their work around a class timetable. Its first goal is to suggest a due date from the next class that will actually meet, taking holidays, cancellations and rescheduled sessions into account.
 
-Consultar [visión del proyecto](docs/PROJECT_OVERVIEW.md), [requisitos](docs/REQUIREMENTS.md), [trazabilidad](docs/REQUIREMENTS_TRACEABILITY.md), [arquitectura](docs/ARCHITECTURE.md) y [base de datos](docs/DATABASE.md). Para reproducir las comprobaciones: [entorno](docs/DEVELOPMENT_SETUP.md) y [pruebas](docs/TESTING.md).
+> **Early development · `0.1.0-dev` · Not ready for everyday use.** The app currently opens a sample screen. It cannot yet save a timetable or track assignments.
+
+## What works today
+
+The single `:app` module (`app.jarecjsf.planner`) uses Kotlin, Jetpack Compose and Material 3 to display a greeting with a system-aware light or dark theme. It runs on **Android 10 or later (API 29+)**. The project includes an [18-table SQLite reference schema](schema/schema_v1.sql) and an [in-memory Python test](schema/test_schema.py). The app does not use that schema yet.
+
+## Planned features and architecture
+
+- Manage semesters, subjects, teachers and recurring classes. Link a task to a class or keep a manual due date. If the student selects a class already in progress, the assignment stays due until that class ends.
+- Organize tasks, exams and reminders with text notes, subtasks, attachments and notifications. **Grades, scores and academic averages are out of scope; text annotations are not.**
+- Add attendance records, recordings, calendar views, widgets, timetable exports and manual backups. Spanish and English are planned for the app interface.
+
+The design keeps one Gradle module with separate UI, domain and data responsibilities: MVVM, pragmatic Clean Architecture and unidirectional data flow. **Room** for academic records, **DataStore** for preferences, **Hilt** for dependency injection and **`AcademicCalendarEngine`** for timetable rules are planned, not implemented. The MVP target is `0.4.0`.
+
+## Privacy
+
+The design is offline-first: no account, ads or telemetry. The verified debug manifest requests no `INTERNET` permission and disables automatic Android backup. Extraction rules exclude app data from cloud backup and device transfer; actual transfer behavior across manufacturers has not been verified. User-initiated ZIP + JSON backup through the system file picker is planned.
+
+## Build the debug app
+
+Open the project root in Android Studio with Android SDK 37 and JDK 25 available. On Windows, point `JAVA_HOME` to JDK 25 and use the included wrapper from the root:
+
+```powershell
+.\gradlew.bat assembleDebug
+```
+
+On macOS or Linux, use `./gradlew assembleDebug`. The APK is written to `app/build/outputs/apk/debug/app-debug.apk`. If the required dependencies are already cached, add `--offline`. See [development setup](docs/DEVELOPMENT_SETUP.md) and [testing](docs/TESTING.md).
+
+## Documentation and contributions
+
+The first commit of the `0.1.0-dev` baseline has been published from the local `main` branch to `origin` on GitHub. The repository is **private**; public visibility is planned but pending.
+
+Start with the [project overview](docs/PROJECT_OVERVIEW.md), [requirements](docs/REQUIREMENTS.md) and [roadmap](docs/ROADMAP.md). The [traceability matrix](docs/REQUIREMENTS_TRACEABILITY.md) records 18 consolidated groups; the complete original specification still needs to be recovered and checked. For technical details, see the [architecture](docs/ARCHITECTURE.md), [database design](docs/DATABASE.md) and [decision records](docs/adr/).
+
+Before proposing changes, read the [contribution guide](CONTRIBUTING.md) and the [project instructions](AGENTS.md).
+
+## License
+
+AcademicPlanner is licensed under [GPL-3.0-only](LICENSE): version 3 of the GNU General Public License only.
