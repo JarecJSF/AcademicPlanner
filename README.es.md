@@ -8,7 +8,7 @@ AcademicPlanner es un proyecto Android nativo para estudiantes que organizan su 
 
 ## Qué funciona hoy
 
-El único módulo `:app` (`app.jarecjsf.planner`) usa Kotlin, Jetpack Compose y Material 3 para mostrar un saludo con tema claro u oscuro según el sistema. Es compatible desde **Android 10 (API 29)**. El proyecto incluye un [esquema SQLite de referencia de 18 tablas](schema/schema_v1.sql) y una [prueba en memoria con Python](schema/test_schema.py). La aplicación aún no usa ese esquema.
+El único módulo `:app` (`app.jarecjsf.planner`) usa Kotlin, Jetpack Compose y Material 3 para mostrar un saludo con tema claro u oscuro según el sistema. Es compatible desde **Android 10 (API 29)**. El proyecto incluye un [esquema SQLite de referencia (19 tablas académicas y una de operaciones locales)](schema/schema_v1.sql) y una [prueba en memoria con Python](schema/test_schema.py). La aplicación aún no usa ese esquema.
 
 ## Funcionalidades y arquitectura previstas
 

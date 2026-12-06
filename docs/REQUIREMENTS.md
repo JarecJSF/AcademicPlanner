@@ -90,7 +90,7 @@ Los códigos sin guion agrupan requisitos: no son identificadores históricos. L
 |---|---|---|
 | <a name="rf-039"></a>RF-039 | Vigente | Crear, editar y eliminar tareas. |
 | <a name="rf-040"></a>RF-040 | Vigente | Registrar título y descripción. |
-| <a name="rf-041"></a>RF-041 | Vigente | Asociar una materia. |
+| <a name="rf-041"></a>RF-041 | Vigente | Exigir una materia asociada para guardar una tarea; la fecha sigue siendo opcional. |
 | <a name="rf-042"></a>RF-042 | Sustituido → vigente | Sugerir la próxima sesión efectiva de la materia o permitir elegir la clase en curso; en ese caso la entrega permanece vigente hasta el fin de la sesión elegida. Respetar RN-005 y RN-014. |
 | <a name="rf-043"></a>RF-043 | Vigente | Modificar manualmente la fecha de entrega. |
 | <a name="rf-044"></a>RF-044 | Vigente | Marcar tareas como completadas o pendientes. |
@@ -99,7 +99,7 @@ Los códigos sin guion agrupan requisitos: no son identificadores históricos. L
 | <a name="rf-047"></a>RF-047 | Vigente | Completar subtareas individualmente; su estado es independiente del estado de la actividad principal. |
 | <a name="rf-048"></a>RF-048 | Vigente | Adjuntar imágenes, documentos y otros archivos. |
 | <a name="rf-049"></a>RF-049 | Vigente | Configurar múltiples notificaciones. |
-| <a name="rf-050"></a>RF-050 | Vigente | Duplicar mediante formulario de revisión antes del guardado. Asignar UUID nuevo; copiar título, materia, descripción y anotaciones; copiar subtareas pendientes y reiniciar la finalización de la tarea. Revisar o recalcular la entrega; copiar avisos relativos aplicables, no copiar automáticamente avisos absolutos obsoletos y ofrecer copia opcional de adjuntos. Generar nuevas fechas de auditoría y no modificar el original. |
+| <a name="rf-050"></a>RF-050 | Vigente | Duplicar mediante formulario de revisión antes del guardado. Asignar UUID nuevo; copiar título, materia, descripción y anotaciones; copiar subtareas pendientes y reiniciar la finalización de la tarea. Revisar o recalcular la entrega; copiar avisos relativos aplicables, no copiar automáticamente avisos absolutos obsoletos y ofrecer copia física opcional de adjuntos con nuevas identidades y rutas independientes. Generar nuevas fechas de auditoría y no modificar el original. |
 | <a name="rf-051"></a>RF-051 | Vigente | Consultar el historial de tareas completadas. |
 
 ## Exámenes
@@ -225,7 +225,7 @@ Los códigos sin guion agrupan requisitos: no son identificadores históricos. L
 | <a name="rf-128"></a>RF-128 | Vigente | Para actividades con fecha, ofrecer inicialmente un día natural antes a las 10:00 de la zona académica. Aplicar la [política de avisos](#politica-avisos) según modalidad, precisión del vencimiento y zona. |
 | <a name="rf-129"></a>RF-129 | Vigente | Seleccionar fechas y horas personalizadas. |
 | <a name="rf-130"></a>RF-130 | Vigente | Configurar múltiples notificaciones por evento. |
-| <a name="rf-131"></a>RF-131 | Vigente | Permitir avisos propios antes del inicio de sesiones efectivas; respetar feriados, cancelaciones, reprogramaciones, vigencias y fin del período. No crear eventos ficticios. Implementación funcional en 0.6.0; representación física por diseñar. |
+| <a name="rf-131"></a>RF-131 | Vigente | Permitir avisos propios antes del inicio de sesiones efectivas; respetar feriados, cancelaciones, reprogramaciones, vigencias y fin del período. No crear eventos ficticios. Implementación funcional prevista en 0.6.0. Permitir múltiples reglas por bloque, incluso al inicio; copiarlas con nuevos UUID al versionarlo y reconciliar las ocurrencias. Personalización por sesión diferida. |
 | <a name="rf-132"></a>RF-132 | Vigente | Activar o desactivar notificaciones individualmente. |
 | <a name="rf-133"></a>RF-133 | Vigente | Reprogramar notificaciones cuando se edite un evento. |
 | <a name="rf-134"></a>RF-134 | Vigente | Cancelar notificaciones de eventos completados o eliminados. |
@@ -332,7 +332,7 @@ Al crear o editar, si el instante ya pasó, advertir y ofrecer modificar o desca
 
 Los relativos usan la zona del período: un cambio de zona del dispositivo no desplaza las horas académicas. Al cambiar explícitamente la zona académica, recalcular los relativos afectados, mantener los instantes absolutos y revisar resultados inválidos o pasados. Una hora local inexistente o repetida exige resolución explícita: sin ella el aviso queda pendiente de revisión, sin ajuste silencioso.
 
-RF-131 programa avisos propios de sesiones efectivas según vigencias, feriados, cancelaciones, reprogramaciones y fin del período. No crea eventos ficticios ni hereda el preajuste de actividades. La [adaptación física](DATABASE.md) queda para una etapa posterior.
+RF-131 programa avisos propios de sesiones efectivas según vigencias, feriados, cancelaciones, reprogramaciones y fin del período. No crea eventos ficticios ni hereda el preajuste de actividades. El [candidato físico](DATABASE.md) representa estos contratos; el cálculo y la programación Android están pendientes.
 
 ## Extensiones aprobadas (serie independiente)
 
@@ -341,6 +341,8 @@ Son cláusulas complementarias, no elementos históricos adicionales. Los criter
 ### <a name="ext-dat-001"></a>EXT-DAT-001 · Representación de datos
 
 Usar UUID para identificadores de entidades y snake_case en SQLite. Guardar fechas locales ISO 8601, instantes Unix en milisegundos, horas en minutos desde medianoche y enumeraciones como texto. Asociar la zona académica al período.
+
+La oferta académica conserva instantáneas por período del nombre, abreviatura, color, identidad y presentación del profesor y aula predeterminada. Editar los datos globales no corrige la historia: una corrección histórica requiere una acción explícita. Al copiar una estructura no se copian actividades históricas. Ver [ADR 0012](adr/0012-relational-candidate.md).
 
 **Aceptación:** Inspeccionar tipos y conversiones; probar ida y vuelta de fecha, minuto, instante y zona sin confundir hora local con instante. Ver [detalle técnico](DATABASE.md).
 

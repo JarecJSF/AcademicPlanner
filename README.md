@@ -8,7 +8,7 @@ AcademicPlanner is a native Android project for students who plan their work aro
 
 ## What works today
 
-The single `:app` module (`app.jarecjsf.planner`) uses Kotlin, Jetpack Compose and Material 3 to display a greeting with a system-aware light or dark theme. It runs on **Android 10 or later (API 29+)**. The project includes an [18-table SQLite reference schema](schema/schema_v1.sql) and an [in-memory Python test](schema/test_schema.py). The app does not use that schema yet.
+The single `:app` module (`app.jarecjsf.planner`) uses Kotlin, Jetpack Compose and Material 3 to display a greeting with a system-aware light or dark theme. It runs on **Android 10 or later (API 29+)**. The project includes an [SQLite reference schema (19 academic tables and one local operations table)](schema/schema_v1.sql) and an [in-memory Python test](schema/test_schema.py). The app does not use that schema yet.
 
 ## Planned features and architecture
 

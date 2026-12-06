@@ -3,6 +3,7 @@
 Consolidación documental y esquema SQL candidato v1.
 
 ### 0.1.0-dev (desarrollo)
+- Adaptado el candidato SQLite v1 y ampliada su suite en memoria: instantáneas por oferta, tareas con materia obligatoria, reglas de avisos separadas y operaciones externas recuperables. Sin integración Android.
 - Recuperados y consolidados documentalmente 192 elementos históricos y 14 extensiones independientes. Se incorporan transcripción saneada, matriz individual y [registro semántico](docs/REQUIREMENTS_CHANGELOG.md). El esquema SQLite sigue siendo de referencia; no se implementaron funciones académicas en esta consolidación.
 - Documentada la plantilla Android existente con un único módulo `:app`; MVP previsto para `0.4.0`.
 - Desactivado el respaldo automático y declaradas exclusiones para nube y transferencia.

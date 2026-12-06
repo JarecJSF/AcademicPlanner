@@ -13,6 +13,18 @@ Si no existe un intérprete `python`, comprobar `py`. El script solo prueba SQLi
 
 Los [criterios individuales](REQUIREMENTS_TRACEABILITY.md) son escenarios por ejecutar, no resultados. Priorizar RF-050 (copia revisada sin alterar el original), RF-111 (hora del hecho distinta de creación), RF-116 (recuentos sin presencias inferidas), RF-131 (sesiones efectivas sin avisos duplicados), RF-144 (cancelar sin sobrescribir) y RN-014 (sin sesión válida). Para RNF-009, revisar activaciones y trabajo en segundo plano antes de definir una metodología cuantitativa.
 
+### Candidato relacional v1 adaptado
+
+`python -X utf8 -I -B schema/test_schema.py` crea una base en memoria por caso. La suite comprueba también `foreign_key_check` e `integrity_check` al final de cada caso. Las 18 tablas y seis rechazos citados en la evidencia histórica más abajo corresponden al candidato anterior: se conserva su cobertura aplicable, se sustituyen IDs abreviados por UUID, TASK por HOMEWORK y la antigua modalidad relativa por cuatro modalidades con precisión explícita. No se conserva como invariante el antiguo número de tablas.
+
+Pendientes: pruebas de creación/reapertura/migración instrumentadas en API 29 y una API reciente; comparar constraints, FK, defaults, triggers e índices parciales con el candidato y repetir las escrituras negativas. Probar concurrencia al versionar, resolución temporal con reloj controlado, recálculo de reglas ante traslado/cancelación y pruebas A–L. Inyectar fallos antes y después de commit, copia física, acuse de alarma y cada fase de restauración incluyendo sustitución de BD. Comparar archivos, identidades, preferencias y alarmas reales tras recuperación. Nada de esto se acredita con SQLite de escritorio.
+
+Resultado de la validación del candidato adaptado: Python 3.13.0, SQLite 3.45.3, 35 casos satisfactorios; 0 fallos, errores u omisiones. `integrity_check`: `ok`; `foreign_key_check`: ninguna fila.
+
+Las regresiones incluyen el INSERT recíproco sin filas parciales, 17 UUID sin hijos, las dos direcciones de edición de vigencias, purga por destino y rollback de revisión temporal. La restauración lógica compara todas las filas de las 19 tablas académicas en memoria, con tres versiones consecutivas; un ciclo revierte la importación y la cola operativa queda fuera.
+
+Los casos de transacción ejercitan el protocolo de escritura con fixtures: las reglas copiadas reciben nuevos UUID y la cancelación de una ocurrencia deja la regla habilitada y la orden recuperable. No hay un servicio de versionado, consumidor de la cola ni importador implementados. El respaldo restaurará las identidades suministradas, sin disparar una segunda copia automática de reglas.
+
 | Área | Aceptación pendiente en Android |
 |---|---|
 | Offline | Crear y consultar en modo avión, reiniciar sin pérdida |
